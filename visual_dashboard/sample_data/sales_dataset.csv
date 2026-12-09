@@ -1,0 +1,21 @@
+Order ID,Order Date,Region,Category,Product,Sales,Quantity,Profit
+ORD-1001,2026-01-01,North,Technology,Laptop,850,2,170
+ORD-1002,2026-01-02,South,Furniture,Chair,420,3,85
+ORD-1003,2026-01-03,East,Office Supplies,Notebook,120,10,35
+ORD-1004,2026-01-04,West,Technology,Monitor,650,2,130
+ORD-1005,2026-01-05,North,Furniture,Desk,500,1,90
+ORD-1006,2026-01-06,South,Technology,Laptop,920,2,190
+ORD-1007,2026-01-07,East,Furniture,Chair,380,4,75
+ORD-1008,2026-01-08,West,Office Supplies,Notebook,150,12,42
+ORD-1009,2026-01-09,North,Technology,Monitor,720,3,145
+ORD-1010,2026-01-10,South,Furniture,Desk,540,2,100
+ORD-1011,2026-01-11,East,Technology,Laptop,780,1,155
+ORD-1012,2026-01-12,West,Furniture,Chair,460,3,95
+ORD-1013,2026-01-13,North,Office Supplies,Notebook,110,8,28
+ORD-1014,2026-01-14,South,Technology,Monitor,690,2,140
+ORD-1015,2026-01-15,East,Furniture,Desk,510,1,95
+ORD-1016,2026-01-16,West,Technology,Laptop,880,2,180
+ORD-1017,2026-01-17,North,Furniture,Chair,410,3,82
+ORD-1018,2026-01-18,South,Office Supplies,Notebook,130,15,40
+ORD-1019,2026-01-19,East,Technology,Monitor,740,2,150
+ORD-1020,2026-01-20,West,Furniture,Desk,560,2,105

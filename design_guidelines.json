@@ -1,0 +1,178 @@
+{
+  "project_name": "Vizora - Modern Python Data Visualization & Storytelling Intelligence Platform",
+  "persona": "E1 Creative Designer & Software Architect",
+  "theme_strategy": {
+    "default_mode": "dark",
+    "toggle_available": true,
+    "theme_switch_mechanism": "st.session_state and .streamlit/config.toml dynamic styling injection with CSS custom properties",
+    "dark_palette": {
+      "bg_base": "#0B0F17",
+      "bg_surface": "#111827",
+      "bg_surface_elevated": "#1A2234",
+      "bg_surface_subtle": "#161F30",
+      "border_default": "rgba(255, 255, 255, 0.08)",
+      "border_highlight": "rgba(56, 189, 248, 0.35)",
+      "text_primary": "#F8FAFC",
+      "text_secondary": "#94A3B8",
+      "text_muted": "#64748B",
+      "accent_primary": "#38BDF8",
+      "accent_secondary": "#818CF8",
+      "accent_emerald": "#10B981",
+      "accent_amber": "#F59E0B",
+      "accent_rose": "#F43F5E",
+      "chart_grid": "rgba(255, 255, 255, 0.06)",
+      "plotly_template": "plotly_dark"
+    },
+    "light_palette": {
+      "bg_base": "#F8FAFC",
+      "bg_surface": "#FFFFFF",
+      "bg_surface_elevated": "#F1F5F9",
+      "bg_surface_subtle": "#E2E8F0",
+      "border_default": "rgba(15, 23, 42, 0.08)",
+      "border_highlight": "rgba(14, 165, 233, 0.4)",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "text_muted": "#94A3B8",
+      "accent_primary": "#0284C7",
+      "accent_secondary": "#6366F1",
+      "accent_emerald": "#059669",
+      "accent_amber": "#D97706",
+      "accent_rose": "#E11D48",
+      "chart_grid": "rgba(15, 23, 42, 0.06)",
+      "plotly_template": "plotly_white"
+    }
+  },
+  "typography": {
+    "heading_font": "Space Grotesk, Cabinet Grotesk, Manrope, sans-serif",
+    "body_font": "Plus Jakarta Sans, Inter, system-ui, sans-serif",
+    "mono_font": "JetBrains Mono, Fira Code, monospace",
+    "scale": {
+      "hero_title": "text-4xl sm:text-5xl font-black tracking-tight",
+      "section_title": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "subsection_title": "text-xl sm:text-2xl font-semibold",
+      "card_title": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small_label": "text-xs font-semibold uppercase tracking-[0.15em]"
+    }
+  },
+  "layout_and_grids": {
+    "navigation_structure": [
+      {"id": "overview", "label": "Overview", "icon": "LayoutDashboard", "test_id": "nav-item-overview"},
+      {"id": "upload", "label": "Upload Dataset", "icon": "UploadCloud", "test_id": "nav-item-upload"},
+      {"id": "explorer", "label": "Data Explorer", "icon": "TableProperties", "test_id": "nav-item-explorer"},
+      {"id": "studio", "label": "Chart Studio", "icon": "BarChart3", "test_id": "nav-item-studio"},
+      {"id": "storytelling", "label": "Data Storytelling", "icon": "Sparkles", "test_id": "nav-item-storytelling"},
+      {"id": "reports", "label": "Reports & Export", "icon": "FileText", "test_id": "nav-item-reports"},
+      {"id": "about", "label": "About Project", "icon": "Info", "test_id": "nav-item-about"}
+    ],
+    "bento_grid_system": {
+      "mode": "High Density Metric Grid & Mode A Visual Tension for Chart Studio",
+      "metric_cards_gap": "gap-4 md:gap-6",
+      "kpi_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4",
+      "studio_layout": "Sidebar / Control Panel (col-span-1 md:col-span-4) + Canvas Visualizer (col-span-1 md:col-span-8)",
+      "card_padding": "p-5 sm:p-6",
+      "border_radius": "rounded-2xl"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "backdrop-blur-xl bg-opacity-80 border border-white/10 shadow-xl",
+    "glow_border": "border border-sky-500/20 hover:border-sky-500/50 transition-colors duration-300",
+    "metric_badges": "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold",
+    "chart_container_style": "background: linear-gradient(180deg, rgba(26, 34, 52, 0.7) 0%, rgba(17, 24, 39, 0.95) 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 24px;",
+    "data_quality_meter": "multi-segment bar showing Missing, Valid, and Duplicates with percentage labels"
+  },
+  "animation_system": {
+    "plotly_transition_duration": 500,
+    "plotly_easing": "cubic-in-out",
+    "supported_animated_types": ["Bar Chart", "Line Chart", "Scatter Plot"],
+    "controls": {
+      "timeline_slider": true,
+      "play_pause_buttons": true,
+      "speed_presets": ["0.5x", "1.0x", "1.5x", "2.0x"]
+    }
+  },
+  "chart_studio_specifications": {
+    "supported_charts": [
+      {"name": "Bar Chart", "type": "categorical_numeric", "supports_animation": true, "engine": ["Plotly", "Seaborn", "Matplotlib"]},
+      {"name": "Line Chart", "type": "trend_time", "supports_animation": true, "engine": ["Plotly", "Seaborn", "Matplotlib"]},
+      {"name": "Pie Chart", "type": "proportional", "supports_animation": false, "engine": ["Plotly", "Matplotlib"]},
+      {"name": "Donut Chart", "type": "proportional", "supports_animation": false, "engine": ["Plotly", "Matplotlib"]},
+      {"name": "Histogram", "type": "distribution", "supports_animation": false, "engine": ["Plotly", "Seaborn", "Matplotlib"]},
+      {"name": "Scatter Plot", "type": "relational", "supports_animation": true, "engine": ["Plotly", "Seaborn", "Matplotlib"]},
+      {"name": "Box Plot", "type": "statistical_dispersion", "supports_animation": false, "engine": ["Plotly", "Seaborn"]},
+      {"name": "Violin Plot", "type": "density_dispersion", "supports_animation": false, "engine": ["Plotly", "Seaborn"]},
+      {"name": "Area Chart", "type": "cumulative_trend", "supports_animation": false, "engine": ["Plotly", "Matplotlib"]},
+      {"name": "Heatmap", "type": "correlation_density", "supports_animation": false, "engine": ["Plotly", "Seaborn"]},
+      {"name": "Count Plot", "type": "frequency", "supports_animation": false, "engine": ["Plotly", "Seaborn"]},
+      {"name": "Pair Plot", "type": "multivariate_matrix", "supports_animation": false, "engine": ["Seaborn"]}
+    ],
+    "export_formats": ["HTML (Interactive)", "PNG (High-res 300dpi)", "CSV Data Slice"]
+  },
+  "image_urls": [
+    {
+      "category": "analytics_hero_overview",
+      "description": "High fidelity performance analytics metrics screen displaying dark-themed telemetry",
+      "image_url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxhbmFseXRpY3MlMjBkYXNoYm9hcmQlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc5Njc0NTg2NXww&ixlib=rb-4.1.0&q=85",
+      "usage_location": "Overview hero banner and About section header"
+    },
+    {
+      "category": "monitoring_display",
+      "description": "Turned on multi-metric monitoring screen with data trends",
+      "image_url": "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHw0fHxhbmFseXRpY3MlMjBkYXNoYm9hcmQlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc5Njc0NTg2NXww&ixlib=rb-4.1.0&q=85",
+      "usage_location": "Reports and Export header cover"
+    },
+    {
+      "category": "workspace_laptop_analytics",
+      "description": "Modern workstation with analytics charts and clean data representations",
+      "image_url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwzfHxhbmFseXRpY3MlMjBkYXNoYm9hcmQlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc5Njc0NTg2NXww&ixlib=rb-4.1.0&q=85",
+      "usage_location": "Data Explorer and Upload Dataset guidance cards"
+    }
+  ],
+  "testing_attributes": {
+    "convention": "kebab-case data-testid tags on all interactive widgets, export buttons, chart controls, and cards",
+    "essential_test_ids": [
+      "theme-toggle-switch",
+      "file-uploader-input",
+      "demo-dataset-load-btn",
+      "nav-item-overview",
+      "nav-item-upload",
+      "nav-item-explorer",
+      "nav-item-studio",
+      "nav-item-storytelling",
+      "nav-item-reports",
+      "nav-item-about",
+      "chart-type-selector",
+      "chart-x-axis-select",
+      "chart-y-axis-select",
+      "chart-category-select",
+      "chart-animation-toggle",
+      "chart-generate-btn",
+      "export-html-btn",
+      "export-png-btn",
+      "export-pdf-report-btn",
+      "export-csv-btn",
+      "export-excel-btn",
+      "data-search-input",
+      "data-filter-column-select",
+      "story-generate-summary-btn"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build the complete Streamlit application replacing any outdated skeletons. Organize code strictly following the modular structure: app.py, modules/ (data_loader.py, data_processor.py, statistics.py, chart_generator.py, animation.py, report_generator.py), assets/styles.css, and sample_data/sales_dataset.csv.",
+    "Ensure dark mode is the rich default (#0B0F17 base, #111827 surface, #38BDF8 accent), with a smooth toggle to light mode via session state and injected CSS.",
+    "Implement the synthetic e-commerce dataset (transactions, dates, categories, sales, quantity, profit, discounts, customer segments) as the initial loaded demo dataset so users immediately see live metrics.",
+    "Support CSV, XLSX, and XLS file uploads with thorough validation and error handling.",
+    "Implement the full Chart Studio with all 12 chart types (Bar, Line, Pie, Donut, Histogram, Scatter, Box, Violin, Area, Heatmap, Count, Pair Plot) and dynamic control validation.",
+    "Implement animation controls (Play/Pause, Slider, Speed factor) for time-series and categorical progressions using Plotly animation frames.",
+    "Create factual data storytelling with dynamic insight cards (Max/Min performers, trends, correlations, outliers) without hardcoding columns.",
+    "Implement local exports: Processed CSV, Excel (OpenPyXL), Interactive HTML, PNG, and a professional multi-page styled PDF report (ReportLab or FPDF).",
+    "All elements must render crisp with professional typography and generous padding without raw default Streamlit clutter."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Do not use generic centered layouts or unstyled default Streamlit metric boxes. Wrap metrics and charts in custom HTML container classes with high-contrast text.",
+    "Never use pure black #000000 or harsh pure white #FFFFFF for backgrounds. Use deep tinted obsidian #0B0F17 and slate surfaces.",
+    "Ensure all interactive buttons, selects, and inputs have accessible hover and focus styling, with explicit contrast ratios meeting WCAG AA.",
+    "Never hardcode dataset column names in modules; inspect numerical and categorical dtypes dynamically.",
+    "Include data-testid attributes on HTML container wrappers and Streamlit components wherever custom HTML is generated."
+  ]
+}

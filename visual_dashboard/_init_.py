@@ -1,0 +1,1 @@
+"""Vizora Streamlit analytics application."""

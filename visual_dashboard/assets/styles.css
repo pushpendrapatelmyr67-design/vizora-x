@@ -1,0 +1,777 @@
+/* Vizora presentation layer: obsidian workspace with restrained cyan signal. */
+:root {
+  --vizora-bg: #0b0f17;
+  --vizora-surface: #111827;
+  --vizora-elevated: #1a2234;
+  --vizora-border: rgba(148, 163, 184, .16);
+  --vizora-text: #f8fafc;
+  --vizora-muted: #94a3b8;
+  --vizora-accent: #38bdf8;
+  --vizora-green: #10b981;
+  --vizora-amber: #f59e0b;
+  --vizora-rose: #f43f5e;
+}
+
+.stApp { background: var(--vizora-bg); color: var(--vizora-text); }
+.block-container { max-width: 1440px; padding: 2.6rem 4rem 4rem; }
+[data-testid="stSidebar"] { background: #0e1523; border-right: 1px solid var(--vizora-border); }
+[data-testid="stSidebar"] .block-container { padding: 2rem 1.25rem; }
+[data-testid="stHeader"] { background: transparent; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", "Aptos Display", sans-serif; letter-spacing: -.025em; }
+body, p, label, [data-testid="stMarkdownContainer"] { font-family: "Plus Jakarta Sans", "Aptos", sans-serif; }
+.vizora-brand { display:flex; align-items:center; gap:.75rem; margin-bottom:2.25rem; }
+.vizora-mark { display:grid; grid-template-columns:repeat(2, 10px); grid-template-rows:repeat(2, 10px); gap:3px; }
+.vizora-mark span { display:block; border-radius:3px; background:var(--vizora-accent); }
+.vizora-mark span:nth-child(2) { opacity:.7; transform:translateY(4px); }
+.vizora-mark span:nth-child(3) { opacity:.45; transform:translateX(4px); }
+.vizora-mark span:nth-child(4) { background:#818cf8; transform:translate(4px,4px); }
+.vizora-brand strong { font-size:1.15rem; letter-spacing:.12em; }
+.vizora-brand small { display:block; color:var(--vizora-muted); font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; margin-top:3px; }
+.vizora-hero { position:relative; overflow:hidden; padding:2.2rem 2.35rem; border:1px solid var(--vizora-border); border-radius:20px; background:linear-gradient(120deg, rgba(17,24,39,.96), rgba(26,34,52,.68)); box-shadow:0 20px 60px rgba(0,0,0,.18); }
+.vizora-hero:after { content:""; position:absolute; width:260px; height:260px; right:-90px; top:-100px; border:1px solid rgba(56,189,248,.2); border-radius:50%; box-shadow:0 0 0 22px rgba(56,189,248,.03), 0 0 0 44px rgba(56,189,248,.02); }
+.eyebrow { color:var(--vizora-accent); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.vizora-hero h1 { font-size:clamp(2rem, 5vw, 3.65rem); line-height:1.03; margin:.65rem 0 .8rem; max-width:720px; }
+.vizora-hero p { color:var(--vizora-muted); max-width:640px; line-height:1.7; }
+.metric-card { min-height:128px; padding:1.2rem 1.35rem; border:1px solid var(--vizora-border); border-radius:16px; background:rgba(17,24,39,.86); }
+.metric-label { color:var(--vizora-muted); font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.metric-value { color:var(--vizora-text); font-family:"Space Grotesk", sans-serif; font-size:2rem; font-weight:700; margin-top:.55rem; }
+.metric-detail { color:var(--vizora-muted); font-size:.76rem; margin-top:.25rem; }
+.section-kicker { color:var(--vizora-muted); font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-top:2rem; }
+.quality-shell { padding:1rem 1.2rem; border:1px solid var(--vizora-border); border-radius:14px; background:rgba(17,24,39,.6); }
+.quality-bar { display:flex; height:8px; border-radius:999px; overflow:hidden; background:#1e293b; margin:.8rem 0 .5rem; }
+.quality-bar span { display:block; }
+.insight-card { min-height:150px; padding:1.15rem 1.25rem; border:1px solid var(--vizora-border); border-left:3px solid var(--vizora-accent); border-radius:14px; background:rgba(17,24,39,.78); }
+.insight-card.emerald { border-left-color:var(--vizora-green); }
+.insight-card.amber { border-left-color:var(--vizora-amber); }
+.insight-card.rose { border-left-color:var(--vizora-rose); }
+.insight-card.indigo, .insight-card.violet { border-left-color:#818cf8; }
+.insight-card.slate { border-left-color:#64748b; }
+.insight-label { color:var(--vizora-muted); font-size:.64rem; font-weight:800; letter-spacing:.14em; }
+.insight-title { font-family:"Space Grotesk", sans-serif; font-size:1.05rem; font-weight:700; margin:.5rem 0; }
+.insight-detail { color:var(--vizora-muted); font-size:.8rem; line-height:1.55; }
+.studio-panel { padding:1.2rem; border:1px solid var(--vizora-border); border-radius:16px; background:rgba(17,24,39,.7); }
+.footer-note { color:var(--vizora-muted); font-size:.75rem; border-top:1px solid var(--vizora-border); margin-top:3rem; padding-top:1.2rem; }
+button, [data-baseweb="select"], input, textarea { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+button:hover { transform:translateY(-1px); }
+@media (max-width: 900px) { .block-container { padding:1.4rem 1rem 3rem; } .vizora-hero { padding:1.5rem; } }
+
+
+/* =========================================================
+   VIZORA SIDEBAR — PREMIUM ANIMATED NAVIGATION
+   ========================================================= */
+
+:root {
+    --sidebar-bg: #091426;
+    --sidebar-accent: #38bdf8;
+    --sidebar-glow: rgba(56, 189, 248, 0.22);
+}
+
+/* Sidebar background */
+section[data-testid="stSidebar"] {
+    background:
+        radial-gradient(
+            circle at 15% 5%,
+            rgba(37, 99, 235, 0.17),
+            transparent 32%
+        ),
+        linear-gradient(180deg, #0d192c 0%, #080f1e 100%);
+
+    border-right: 1px solid rgba(56, 189, 248, 0.13);
+    box-shadow: 12px 0 45px rgba(0, 0, 0, 0.18);
+}
+
+/* Sidebar content entrance */
+section[data-testid="stSidebar"] > div:first-child {
+    animation: sidebarEntrance 800ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes sidebarEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* VIZORA BRAND */
+.vizora-brand {
+    position: relative;
+    padding: 15px 12px;
+    margin-bottom: 28px !important;
+    border: 1px solid rgba(56, 189, 248, 0.13);
+    border-radius: 15px;
+    background: linear-gradient(
+        120deg,
+        rgba(30, 64, 110, 0.35),
+        rgba(15, 23, 42, 0.25)
+    );
+    animation: brandReveal 900ms ease both;
+    transition: all 300ms ease;
+}
+
+.vizora-brand:hover {
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 28px var(--sidebar-glow);
+    transform: translateY(-2px);
+}
+
+@keyframes brandReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated brand symbol */
+.vizora-mark {
+    position: relative;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, .45));
+    animation: markGlow 3s ease-in-out infinite;
+}
+
+.vizora-mark span {
+    transition: all 300ms ease;
+}
+
+.vizora-brand:hover .vizora-mark span {
+    background: #67e8f9;
+    box-shadow: 0 0 10px rgba(56, 189, 248, .7);
+}
+
+@keyframes markGlow {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(56,189,248,.3)); }
+    50% { filter: drop-shadow(0 0 12px rgba(56,189,248,.7)); }
+}
+
+.vizora-brand strong {
+    color: #f8fafc;
+    letter-spacing: .17em;
+}
+
+.vizora-brand small {
+    color: #8da7c5;
+    letter-spacing: .08em;
+}
+
+/* SECTION LABELS */
+section[data-testid="stSidebar"] .section-kicker {
+    color: #647f9f;
+    font-size: .67rem;
+    letter-spacing: .19em;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    animation: labelReveal 700ms ease both;
+}
+
+@keyframes labelReveal {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* NAVIGATION ITEMS */
+section[data-testid="stSidebar"] [data-testid="stRadio"] > div {
+    gap: 5px;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    position: relative;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: all 250ms ease;
+    cursor: pointer;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(56, 189, 248, .09);
+    border-color: rgba(56, 189, 248, .19);
+    transform: translateX(5px);
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+    color: #a9bbd1;
+    font-size: .86rem;
+    font-weight: 550;
+    transition: color 200ms ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover p {
+    color: #67e8f9;
+}
+
+/* Selected navigation item */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: linear-gradient(
+        100deg,
+        rgba(37, 99, 235, .24),
+        rgba(56, 189, 248, .08)
+    );
+    border-color: rgba(56, 189, 248, .28);
+    box-shadow: inset 3px 0 0 #38bdf8;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
+    color: #67e8f9;
+    font-weight: 700;
+}
+
+/* THEME TOGGLE */
+section[data-testid="stSidebar"] [data-testid="stToggle"] {
+    padding: 10px 12px;
+    border: 1px solid rgba(148, 163, 184, .12);
+    border-radius: 11px;
+    background: rgba(15, 30, 50, .55);
+    transition: all 250ms ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stToggle"]:hover {
+    border-color: rgba(56, 189, 248, .4);
+    box-shadow: 0 0 18px rgba(56, 189, 248, .08);
+}
+
+/* FILE UPLOADER */
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] {
+    padding: 12px;
+    border: 1px dashed rgba(56, 189, 248, .38);
+    border-radius: 13px;
+    background: rgba(15, 35, 58, .48);
+    transition: all 250ms ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploader"]:hover {
+    border-color: #38bdf8;
+    background: rgba(37, 99, 235, .12);
+    box-shadow: 0 0 22px rgba(56, 189, 248, .09);
+}
+
+/* DEMO BUTTON */
+section[data-testid="stSidebar"] .stButton > button {
+    min-height: 43px;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #1d4ed8, #0284c7);
+    border: 1px solid rgba(56, 189, 248, .35);
+    color: white;
+    font-weight: 650;
+    letter-spacing: .015em;
+    box-shadow: 0 5px 18px rgba(37, 99, 235, .16);
+    transition: all 250ms ease;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background: linear-gradient(110deg, #2563eb, #0891b2);
+    border-color: #67e8f9;
+    box-shadow: 0 8px 26px rgba(56, 189, 248, .24);
+    transform: translateY(-2px);
+}
+
+/* DATASET FOOTER */
+section[data-testid="stSidebar"] .footer-note {
+    padding: 14px 12px;
+    border: 1px solid rgba(56, 189, 248, .13);
+    border-radius: 11px;
+    background: rgba(15, 30, 50, .5);
+    line-height: 1.9;
+    animation: footerReveal 1s ease both;
+}
+
+@keyframes footerReveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth sidebar scrolling */
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    scrollbar-width: thin;
+    scrollbar-color: #244567 transparent;
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    section[data-testid="stSidebar"] *,
+    section[data-testid="stSidebar"] *::before,
+    section[data-testid="stSidebar"] *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   VIZORA — SMOOTH PAGE TRANSITIONS
+   ========================================== */
+
+@keyframes vizoraPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section.main > div[data-testid="stMainBlockContainer"] {
+    animation: vizoraPageEnter 480ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+/* Keep the main content smooth without affecting sidebar */
+section.main [data-testid="stVerticalBlock"] {
+    transition: opacity 220ms ease;
+}
+
+
+/* ==========================================
+   VIZORA — PREMIUM FILE UPLOADER
+   ========================================== */
+
+/* Outer uploader container */
+[data-testid="stFileUploader"] {
+    border: 1px solid rgba(56,189,248,.22);
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        rgba(15,35,58,.85),
+        rgba(11,20,35,.95)
+    );
+    padding: 12px;
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+/* Actual dropzone — removes default grey appearance */
+[data-testid="stFileUploaderDropzone"] {
+    background: linear-gradient(
+        135deg,
+        rgba(15,35,58,.95),
+        rgba(17,42,68,.88)
+    ) !important;
+    border: 1px dashed rgba(56,189,248,.55) !important;
+    border-radius: 12px !important;
+    color: #e2f3ff !important;
+    transition: background 300ms ease, border-color 300ms ease,
+                box-shadow 300ms ease !important;
+}
+
+/* Dropzone hover */
+[data-testid="stFileUploaderDropzone"]:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(20,55,88,.98),
+        rgba(13,65,91,.95)
+    ) !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 22px rgba(56,189,248,.13);
+}
+
+/* Upload instructions */
+[data-testid="stFileUploaderDropzone"] * {
+    color: #d7eafa !important;
+}
+
+/* Browse files button */
+[data-testid="stFileUploaderDropzone"] button {
+    background: linear-gradient(110deg,#1d4ed8,#0891b2) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(103,232,249,.4) !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+    transition: all 250ms ease !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button:hover {
+    background: linear-gradient(110deg,#2563eb,#06b6d4) !important;
+    box-shadow: 0 0 16px rgba(56,189,248,.25);
+    transform: translateY(-1px);
+}
+
+/* Uploader focus */
+[data-testid="stFileUploader"]:focus-within {
+    border-color: rgba(56,189,248,.7);
+    box-shadow: 0 0 20px rgba(56,189,248,.12);
+}
+
+/* Uploaded file information */
+[data-testid="stFileUploader"] small {
+    color: #94a3b8 !important;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    section.main > div[data-testid="stMainBlockContainer"] {
+        animation: none !important;
+    }
+
+    [data-testid="stFileUploader"],
+    [data-testid="stFileUploaderDropzone"],
+    [data-testid="stFileUploaderDropzone"] button {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   VIZORA - INTERACTIVE VISUALIZATION STUDIO
+   ========================================== */
+
+.studio-heading {
+    margin: 0 0 1.8rem 0;
+    padding: .3rem 0 1.2rem;
+    border-bottom: 1px solid rgba(56, 189, 248, .15);
+    animation: studioReveal .65s ease both;
+}
+
+.studio-heading .eyebrow {
+    color: #38bdf8;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+}
+
+.studio-heading h1 {
+    color: #f1f7ff;
+    font-size: 2.15rem;
+    margin: .45rem 0;
+}
+
+.studio-heading p {
+    color: #8fa9c5;
+    font-size: .9rem;
+    margin: 0;
+}
+
+@keyframes studioReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Controls panel */
+[data-testid="chart-controls-panel"] {
+    padding: 1.35rem;
+    border: 1px solid rgba(56, 189, 248, .2);
+    border-radius: 18px;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(37, 99, 235, .13),
+            transparent 35%
+        ),
+        linear-gradient(145deg, #101d31, #0b1525);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .2);
+}
+
+/* Section labels */
+section.main [data-testid="stSelectbox"] label,
+section.main [data-testid="stTextInput"] label,
+section.main [data-testid="stToggle"] label,
+section.main [data-testid="stSelectSlider"] label {
+    color: #a9c2dc !important;
+    font-size: .78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .025em;
+}
+
+/* Select controls */
+section.main [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background: #101f34;
+    border: 1px solid rgba(96, 165, 250, .2);
+    border-radius: 10px;
+    transition: all .22s ease;
+}
+
+section.main [data-testid="stSelectbox"] [data-baseweb="select"]:hover > div {
+    border-color: rgba(56, 189, 248, .7);
+    box-shadow: 0 0 16px rgba(56, 189, 248, .09);
+}
+
+section.main [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, .13);
+}
+
+/* Chart title input */
+section.main [data-testid="stTextInput"] input {
+    background: #101f34;
+    color: #e5f2ff;
+    border: 1px solid rgba(96, 165, 250, .2);
+    border-radius: 10px;
+    transition: all .22s ease;
+}
+
+section.main [data-testid="stTextInput"] input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, .13);
+}
+
+/* Generate button */
+section.main [data-testid="stButton"] button[kind="primary"] {
+    min-height: 48px;
+    border: 1px solid rgba(103, 232, 249, .4);
+    border-radius: 11px;
+    background: linear-gradient(110deg, #1d4ed8, #0284c7);
+    color: white;
+    font-weight: 750;
+    letter-spacing: .025em;
+    box-shadow: 0 7px 22px rgba(37, 99, 235, .2);
+    transition: all .25s ease;
+}
+
+section.main [data-testid="stButton"] button[kind="primary"]:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(110deg, #2563eb, #0891b2);
+    box-shadow: 0 10px 28px rgba(56, 189, 248, .22);
+}
+
+/* Chart workspace */
+[data-testid="chart-empty-state"] {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    border: 1px dashed rgba(56, 189, 248, .3);
+    border-radius: 18px;
+    background: radial-gradient(
+        circle at center,
+        rgba(37, 99, 235, .12),
+        rgba(11, 21, 37, .85) 70%
+    );
+    animation: studioReveal .7s ease both;
+}
+
+[data-testid="chart-empty-state"] h3 {
+    color: #e5f2ff;
+}
+
+[data-testid="chart-empty-state"] p {
+    color: #8fa9c5 !important;
+    line-height: 1.7;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .studio-heading,
+    [data-testid="chart-empty-state"] {
+        animation: none !important;
+    }
+}
+
+
+
+/* ==========================================
+   VIZORA - COMPLETE STUDIO CONTROL THEME
+   ========================================== */
+
+:root {
+    --studio-bg: #09182b;
+    --studio-bg-hover: #102b49;
+    --studio-border: rgba(56, 189, 248, .35);
+    --studio-cyan: #22d3ee;
+    --studio-text: #eaf6ff;
+}
+
+/* ---------- DROPDOWN: OUTER CONTAINER ---------- */
+
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] {
+    background: var(--studio-bg) !important;
+    border-radius: 12px !important;
+}
+
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background: var(--studio-bg) !important;
+    border: 1px solid var(--studio-border) !important;
+    border-radius: 12px !important;
+    min-height: 46px !important;
+    transition: all .25s ease !important;
+}
+
+/* ---------- DROPDOWN: ALL INNER ELEMENTS ---------- */
+
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div > div {
+    background-color: transparent !important;
+    color: var(--studio-text) !important;
+}
+
+/* Selected dropdown text */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] input,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] span {
+    color: var(--studio-text) !important;
+}
+
+/* Dropdown arrow */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {
+    fill: #67e8f9 !important;
+    color: #67e8f9 !important;
+}
+
+/* Dropdown hover */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"]:hover > div {
+    background: var(--studio-bg-hover) !important;
+    border-color: var(--studio-cyan) !important;
+    box-shadow: 0 0 18px rgba(34, 211, 238, .17);
+    transform: translateY(-2px);
+}
+
+/* Dropdown focus */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {
+    border-color: var(--studio-cyan) !important;
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, .16),
+                0 0 22px rgba(34, 211, 238, .12);
+}
+
+/* ---------- DROPDOWN MENU ---------- */
+
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[data-baseweb="popover"] > div {
+    background: #0b1b30 !important;
+    border-color: rgba(56, 189, 248, .3) !important;
+}
+
+[data-baseweb="popover"] [role="listbox"] {
+    background: #0b1b30 !important;
+    border: 1px solid rgba(56, 189, 248, .25) !important;
+    border-radius: 12px !important;
+    padding: 5px !important;
+}
+
+[data-baseweb="popover"] [role="option"] {
+    background: #0b1b30 !important;
+    color: #dbeafe !important;
+    border-radius: 7px !important;
+    transition: background .2s ease, color .2s ease !important;
+}
+
+[data-baseweb="popover"] [role="option"]:hover {
+    background: #15385b !important;
+    color: #67e8f9 !important;
+}
+
+[data-baseweb="popover"] [aria-selected="true"] {
+    background: #123454 !important;
+    color: #67e8f9 !important;
+}
+
+/* ---------- TEXT INPUT: COMPLETE BOX ---------- */
+
+.stApp [data-testid="stTextInput"] [data-baseweb="input"] {
+    background: var(--studio-bg) !important;
+    border: 1px solid var(--studio-border) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    transition: all .25s ease !important;
+}
+
+/* Inner input wrapper */
+.stApp [data-testid="stTextInput"] [data-baseweb="input"] > div {
+    background: var(--studio-bg) !important;
+    border-radius: 12px !important;
+}
+
+/* Actual typing field */
+.stApp [data-testid="stTextInput"] input {
+    width: 100% !important;
+    min-height: 44px !important;
+    background: transparent !important;
+    color: #eaf6ff !important;
+    -webkit-text-fill-color: #eaf6ff !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 14px !important;
+    caret-color: #22d3ee !important;
+}
+
+/* Placeholder */
+.stApp [data-testid="stTextInput"] input::placeholder {
+    color: #829bb7 !important;
+    -webkit-text-fill-color: #829bb7 !important;
+    opacity: 1 !important;
+}
+
+/* Text input hover */
+.stApp [data-testid="stTextInput"] [data-baseweb="input"]:hover {
+    background: var(--studio-bg-hover) !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 15px rgba(56, 189, 248, .12) !important;
+}
+
+/* Text input focus */
+.stApp [data-testid="stTextInput"] [data-baseweb="input"]:focus-within {
+    border-color: #22d3ee !important;
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, .15),
+                0 0 20px rgba(34, 211, 238, .12) !important;
+}
+
+/* ---------- LABELS ---------- */
+
+.stApp [data-testid="stSelectbox"] label,
+.stApp [data-testid="stTextInput"] label {
+    color: #b9d2eb !important;
+    font-weight: 700 !important;
+    font-size: .82rem !important;
+    letter-spacing: .025em;
+}
+
+/* ---------- GENERATE BUTTON ---------- */
+
+.stApp [data-testid="stButton"] button[kind="primary"],
+.stApp [data-testid="stBaseButton-primary"] {
+    min-height: 50px !important;
+    width: 100%;
+    color: white !important;
+    background: linear-gradient(110deg, #1d4ed8, #0369a1, #0891b2) !important;
+    border: 1px solid rgba(103, 232, 249, .6) !important;
+    border-radius: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: .04em;
+    box-shadow: 0 7px 24px rgba(37, 99, 235, .25);
+    transition: all .28s ease !important;
+}
+
+.stApp [data-testid="stButton"] button[kind="primary"]:hover,
+.stApp [data-testid="stBaseButton-primary"]:hover {
+    background: linear-gradient(110deg, #2563eb, #0284c7, #06b6d4) !important;
+    border-color: #67e8f9 !important;
+    box-shadow: 0 9px 32px rgba(34, 211, 238, .3);
+    transform: translateY(-3px);
+}
+
+/* ---------- ENTRANCE ANIMATION ---------- */
+
+@keyframes vizoraStudioEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stApp [data-testid="stSelectbox"],
+.stApp [data-testid="stTextInput"] {
+    animation: vizoraStudioEnter .55s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stApp [data-testid="stSelectbox"],
+    .stApp [data-testid="stTextInput"] {
+        animation: none !important;
+        transition: none !important;
+    }
+}
