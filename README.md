@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 farm-ts
 Minimal split backend/frontend starter: FastAPI + MongoDB behind a Vite + React 19 + TypeScript frontend, joined by a small typed fetch layer over /api. This is a bare skeleton — no app features are implemented. Build on top of it.
 
@@ -73,3 +74,7 @@ App in a browser: the pod's preview URL (frontend, port 3000). Backend API direc
 mongod runs locally in the pod (--bind_ip_all); MONGO_URL in backend/.env points at localhost, no separate Mongo container.
 
 Both dev servers hot-reload on file edits (uvicorn --reload for the backend, Vite HMR for the frontend); no rebuild step needed for normal iteration. A restart is still needed after changing .env, requirements.txt, or vite.config.ts.
+=======
+# vizora-x
+Vizora X is an interactive data visualization and storytelling platform built with Python and Streamlit. It enables users to upload datasets, explore data, generate interactive charts, discover insights, and export analytical reports
+>>>>>>> fb75dd4dc1cf12b4522455d493a4ac72b1e9f805
