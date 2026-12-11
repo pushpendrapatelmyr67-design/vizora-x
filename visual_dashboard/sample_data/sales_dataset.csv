@@ -1,21 +1,61 @@
-Order ID,Order Date,Region,Category,Product,Sales,Quantity,Profit
-ORD-1001,2026-01-01,North,Technology,Laptop,850,2,170
-ORD-1002,2026-01-02,South,Furniture,Chair,420,3,85
-ORD-1003,2026-01-03,East,Office Supplies,Notebook,120,10,35
-ORD-1004,2026-01-04,West,Technology,Monitor,650,2,130
-ORD-1005,2026-01-05,North,Furniture,Desk,500,1,90
-ORD-1006,2026-01-06,South,Technology,Laptop,920,2,190
-ORD-1007,2026-01-07,East,Furniture,Chair,380,4,75
-ORD-1008,2026-01-08,West,Office Supplies,Notebook,150,12,42
-ORD-1009,2026-01-09,North,Technology,Monitor,720,3,145
-ORD-1010,2026-01-10,South,Furniture,Desk,540,2,100
-ORD-1011,2026-01-11,East,Technology,Laptop,780,1,155
-ORD-1012,2026-01-12,West,Furniture,Chair,460,3,95
-ORD-1013,2026-01-13,North,Office Supplies,Notebook,110,8,28
-ORD-1014,2026-01-14,South,Technology,Monitor,690,2,140
-ORD-1015,2026-01-15,East,Furniture,Desk,510,1,95
-ORD-1016,2026-01-16,West,Technology,Laptop,880,2,180
-ORD-1017,2026-01-17,North,Furniture,Chair,410,3,82
-ORD-1018,2026-01-18,South,Office Supplies,Notebook,130,15,40
-ORD-1019,2026-01-19,East,Technology,Monitor,740,2,150
-ORD-1020,2026-01-20,West,Furniture,Desk,560,2,105
+Order ID,Order Date,Product,Category,Region,Quantity,Unit Price,Revenue,Profit,Discount,Customer Segment
+VZ-1001,2024-01-05,Cloud Lamp,Home,North,4,42.00,168.00,50.40,0.05,Consumer
+VZ-1002,2024-01-07,Trail Bottle,Outdoor,West,8,28.50,228.00,68.40,0.10,Corporate
+VZ-1003,2024-01-11,Desk Stand,Office,East,3,64.00,192.00,57.60,0.00,Consumer
+VZ-1004,2024-01-16,Travel Pack,Outdoor,South,5,76.00,380.00,114.00,0.08,Home Office
+VZ-1005,2024-01-20,Focus Headphones,Electronics,North,2,119.00,238.00,71.40,0.12,Corporate
+VZ-1006,2024-01-27,Cloud Lamp,Home,West,7,42.00,294.00,88.20,0.05,Consumer
+VZ-1007,2024-02-03,Desk Stand,Office,East,6,64.00,384.00,115.20,0.02,Home Office
+VZ-1008,2024-02-08,Trail Bottle,Outdoor,South,9,28.50,256.50,76.95,0.10,Consumer
+VZ-1009,2024-02-12,Focus Headphones,Electronics,North,4,119.00,476.00,142.80,0.08,Corporate
+VZ-1010,2024-02-18,Travel Pack,Outdoor,West,3,76.00,228.00,68.40,0.05,Consumer
+VZ-1011,2024-02-25,Cloud Lamp,Home,East,10,42.00,420.00,126.00,0.04,Home Office
+VZ-1012,2024-02-28,Desk Stand,Office,South,8,64.00,512.00,153.60,0.00,Corporate
+VZ-1013,2024-03-02,Focus Headphones,Electronics,West,5,119.00,595.00,178.50,0.12,Consumer
+VZ-1014,2024-03-08,Trail Bottle,Outdoor,North,11,28.50,313.50,94.05,0.06,Home Office
+VZ-1015,2024-03-14,Travel Pack,Outdoor,East,6,76.00,456.00,136.80,0.08,Corporate
+VZ-1016,2024-03-22,Cloud Lamp,Home,South,4,42.00,168.00,50.40,0.10,Consumer
+VZ-1017,2024-03-29,Desk Stand,Office,West,9,64.00,576.00,172.80,0.03,Home Office
+VZ-1018,2024-04-04,Focus Headphones,Electronics,North,3,119.00,357.00,107.10,0.10,Corporate
+VZ-1019,2024-04-10,Trail Bottle,Outdoor,East,12,28.50,342.00,102.60,0.05,Consumer
+VZ-1020,2024-04-17,Cloud Lamp,Home,South,8,42.00,336.00,100.80,0.02,Home Office
+VZ-1021,2024-04-23,Travel Pack,Outdoor,West,5,76.00,380.00,114.00,0.08,Corporate
+VZ-1022,2024-04-29,Desk Stand,Office,North,7,64.00,448.00,134.40,0.00,Consumer
+VZ-1023,2024-05-03,Focus Headphones,Electronics,East,6,119.00,714.00,214.20,0.11,Corporate
+VZ-1024,2024-05-09,Trail Bottle,Outdoor,South,14,28.50,399.00,119.70,0.07,Home Office
+VZ-1025,2024-05-16,Cloud Lamp,Home,West,9,42.00,378.00,113.40,0.05,Consumer
+VZ-1026,2024-05-21,Travel Pack,Outdoor,North,4,76.00,304.00,91.20,0.09,Corporate
+VZ-1027,2024-05-28,Desk Stand,Office,East,10,64.00,640.00,192.00,0.02,Home Office
+VZ-1028,2024-06-02,Focus Headphones,Electronics,South,5,119.00,595.00,178.50,0.08,Consumer
+VZ-1029,2024-06-08,Trail Bottle,Outdoor,West,13,28.50,370.50,111.15,0.10,Corporate
+VZ-1030,2024-06-14,Cloud Lamp,Home,North,6,42.00,252.00,75.60,0.04,Home Office
+VZ-1031,2024-06-20,Travel Pack,Outdoor,East,7,76.00,532.00,159.60,0.06,Consumer
+VZ-1032,2024-06-27,Desk Stand,Office,South,11,64.00,704.00,211.20,0.01,Corporate
+VZ-1033,2024-07-03,Focus Headphones,Electronics,West,4,119.00,476.00,142.80,0.09,Home Office
+VZ-1034,2024-07-10,Trail Bottle,Outdoor,North,15,28.50,427.50,128.25,0.05,Consumer
+VZ-1035,2024-07-17,Cloud Lamp,Home,East,8,42.00,336.00,100.80,0.03,Corporate
+VZ-1036,2024-07-24,Travel Pack,Outdoor,South,9,76.00,684.00,205.20,0.08,Home Office
+VZ-1037,2024-07-30,Desk Stand,Office,West,6,64.00,384.00,115.20,0.02,Consumer
+VZ-1038,2024-08-05,Focus Headphones,Electronics,North,7,119.00,833.00,249.90,0.10,Corporate
+VZ-1039,2024-08-12,Trail Bottle,Outdoor,East,12,28.50,342.00,102.60,0.06,Home Office
+VZ-1040,2024-08-19,Cloud Lamp,Home,South,10,42.00,420.00,126.00,0.05,Consumer
+VZ-1041,2024-08-25,Travel Pack,Outdoor,West,8,76.00,608.00,182.40,0.09,Corporate
+VZ-1042,2024-09-01,Desk Stand,Office,North,5,64.00,320.00,96.00,0.00,Home Office
+VZ-1043,2024-09-08,Focus Headphones,Electronics,East,6,119.00,714.00,214.20,0.12,Consumer
+VZ-1044,2024-09-15,Trail Bottle,Outdoor,South,16,28.50,456.00,136.80,0.07,Corporate
+VZ-1045,2024-09-22,Cloud Lamp,Home,West,7,42.00,294.00,88.20,0.03,Home Office
+VZ-1046,2024-09-29,Travel Pack,Outdoor,North,10,76.00,760.00,228.00,0.05,Consumer
+VZ-1047,2024-10-06,Desk Stand,Office,East,12,64.00,768.00,230.40,0.02,Corporate
+VZ-1048,2024-10-13,Focus Headphones,Electronics,South,8,119.00,952.00,285.60,0.11,Home Office
+VZ-1049,2024-10-20,Trail Bottle,Outdoor,West,14,28.50,399.00,119.70,0.08,Consumer
+VZ-1050,2024-10-27,Cloud Lamp,Home,North,9,42.00,378.00,113.40,0.04,Corporate
+VZ-1051,2024-11-03,Travel Pack,Outdoor,East,11,76.00,836.00,250.80,0.06,Home Office
+VZ-1052,2024-11-10,Desk Stand,Office,South,7,64.00,448.00,134.40,0.01,Consumer
+VZ-1053,2024-11-17,Focus Headphones,Electronics,West,9,119.00,1071.00,321.30,0.09,Corporate
+VZ-1054,2024-11-24,Trail Bottle,Outdoor,North,13,28.50,370.50,111.15,0.05,Home Office
+VZ-1055,2024-12-01,Cloud Lamp,Home,East,12,42.00,504.00,151.20,0.03,Consumer
+VZ-1056,2024-12-08,Travel Pack,Outdoor,South,15,76.00,1140.00,342.00,0.08,Corporate
+VZ-1057,2024-12-15,Desk Stand,Office,West,10,64.00,640.00,192.00,0.02,Home Office
+VZ-1058,2024-12-22,Focus Headphones,Electronics,North,11,119.00,1309.00,392.70,0.10,Consumer
+VZ-1059,2024-12-27,Trail Bottle,Outdoor,East,17,28.50,484.50,145.35,0.06,Corporate
+VZ-1060,2024-12-30,Cloud Lamp,Home,South,14,42.00,588.00,176.40,0.04,Home Office
